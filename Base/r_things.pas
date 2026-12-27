@@ -1974,22 +1974,11 @@ begin
   // store information in a vissprite
   vis := @avis;
   vis.mobjflags := 0;
-{$IFDEF HERETIC_OR_HEXEN}
-  vis.mobjflags2 := 0;
-{$ENDIF}
   vis.mobjflags_ex := 0;
   vis.mobjflags2_ex := 0;
   vis.mo := viewplayer.mo;
 
   vis.texturemid := (BASEYCENTER * FRACUNIT) {+ FRACUNIT div 2} - (psp.sy - spritetopoffset[lump]);
-{$IFDEF HERETIC}
-  if screenblocks > 10 then
-    vis.texturemid := vis.texturemid - PSpriteSY[Ord(viewplayer.readyweapon)];
-{$ENDIF}
-{$IFDEF HEXEN}
-  if screenblocks > 10 then
-    vis.texturemid := vis.texturemid - FPSpriteSY[Ord(viewplayer._class), Ord(viewplayer.readyweapon)];
-{$ENDIF}
   if x1 < 0 then
     vis.x1 := 0
   else
