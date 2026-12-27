@@ -2843,7 +2843,7 @@ begin
     end;
   end;
 
-  printf('G_DeferedPlayDemo(): Can not find demo %s.'#13#10, [defdemoname]);
+  I_Warning('G_DeferedPlayDemo(): Can not find demo %s.'#13#10, [defdemoname]);
   result := false;
 end;
 
