@@ -2973,13 +2973,21 @@ begin
   // calculate texture offsets
   {$IFDEF DOOM_OR_STRIFE}
   flat.hasoffset := (sector.ceiling_xoffs <> 0) or (sector.ceiling_yoffs <> 0);
+  if flat.hasoffset then
+  begin
   flat.uoffs := sector.ceiling_xoffs / FLATUVSCALE;
   flat.voffs := sector.ceiling_yoffs / FLATUVSCALE;
+  end
+  else
+  begin
+    flat.uoffs := 0.0;
+    flat.voffs := 0.0;
+  end;
   {$ENDIF}
   {$IFDEF HEXEN}
   flat.hasoffset := false;
-  flat.uoffs := 0;
-  flat.voffs := 0;
+  flat.uoffs := 0.0;
+  flat.voffs := 0.0;
   {$ENDIF}
   flat.ripple := ripple;
 
@@ -3038,13 +3046,21 @@ begin
   // calculate texture offsets
   {$IFDEF DOOM_OR_STRIFE}
   flat.hasoffset := (sector.ceiling_xoffs <> 0) or (sector.ceiling_yoffs <> 0);
+  if flat.hasoffset then
+  begin
   flat.uoffs := sector.ceiling_xoffs / FLATUVSCALE;
   flat.voffs := sector.ceiling_yoffs / FLATUVSCALE;
+  end
+  else
+  begin
+    flat.uoffs := 0.0;
+    flat.voffs := 0.0;
+  end;
   {$ENDIF}
   {$IFDEF HEXEN}
   flat.hasoffset := false;
-  flat.uoffs := 0;
-  flat.voffs := 0;
+  flat.uoffs := 0.0;
+  flat.voffs := 0.0;
   {$ENDIF}
   flat.ripple := ripple;
 
