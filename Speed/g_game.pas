@@ -923,7 +923,7 @@ begin
     end;
   end;
 
-  // For smooth mouse movement
+  // JVAL: For smooth mouse movement
   mousex := mousex div 4;
   mousey := mousey div 4;
 
@@ -982,6 +982,7 @@ begin
     sendsave := false;
     cmd.buttons := BT_SPECIAL or BTS_SAVEGAME or _SHL(savegameslot, BTS_SAVESHIFT);
   end;
+
   if sendcmdsave then
   begin
     sendcmdsave := false;
@@ -1750,6 +1751,7 @@ begin
   wminfo.maxitems := totalitems;
   wminfo.maxsecret := totalsecret;
   wminfo.maxfrags := 0;
+
   wminfo.pnum := consoleplayer;
 
   for i := 0 to MAXPLAYERS - 1 do
@@ -2180,6 +2182,7 @@ begin
   end;
 
   G_DoSaveGameInFile(name);
+
 end;
 
 //==============================================================================
