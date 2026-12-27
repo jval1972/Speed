@@ -52,7 +52,7 @@ const
   STR_MESSAGESOUND = 'MESSAGESOUND';
 
 var
-  messagesound_id: integer = -1;
+  messagesound_id: integer = -2;
 
 //==============================================================================
 //
@@ -63,7 +63,7 @@ procedure SH_PlayerMessageSound(const p: Pplayer_t);
 begin
   if p.messagesoundtarget = nil then
   begin
-    if messagesound_id = -1 then
+    if messagesound_id = -2 then
       messagesound_id := Info_GetMobjNumForName(STR_MESSAGESOUND);
 
     if messagesound_id > -1 then
@@ -81,7 +81,7 @@ const
   STR_ENGINESOUND = 'ENGINESOUND';
 
 var
-  enginesound_id: integer = -1;
+  enginesound_id: integer = -2;
 
 //==============================================================================
 //
@@ -92,7 +92,7 @@ procedure SH_PlayerEngineSound(p: Pplayer_t);
 begin
   if p.enginesoundtarget = nil then
   begin
-    if enginesound_id = -1 then
+    if enginesound_id = -2 then
       enginesound_id := Info_GetMobjNumForName(STR_ENGINESOUND);
 
     if enginesound_id > -1 then
