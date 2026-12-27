@@ -66,7 +66,8 @@ begin
     if messagesound_id = -1 then
       messagesound_id := Info_GetMobjNumForName(STR_MESSAGESOUND);
 
-    p.messagesoundtarget := P_SpawnMobj(p.mo.x, p.mo.y, p.mo.z, messagesound_id);
+    if messagesound_id > -1 then
+      p.messagesoundtarget := P_SpawnMobj(p.mo.x, p.mo.y, p.mo.z, messagesound_id);
   end
   else
   begin
@@ -94,7 +95,8 @@ begin
     if enginesound_id = -1 then
       enginesound_id := Info_GetMobjNumForName(STR_ENGINESOUND);
 
-    p.enginesoundtarget := P_SpawnMobj(p.mo.x, p.mo.y, p.mo.z, enginesound_id);
+    if enginesound_id > -1 then
+      p.enginesoundtarget := P_SpawnMobj(p.mo.x, p.mo.y, p.mo.z, enginesound_id);
   end
   else
   begin
